@@ -313,6 +313,14 @@ revoke all on all sequences in schema public from anon, authenticated;
 alter default privileges in schema public revoke all on tables    from anon, authenticated;
 alter default privileges in schema public revoke all on sequences from anon, authenticated;
 
+-- The server uses the service role. Grant it access explicitly (newer Supabase
+-- projects do not auto-grant privileges on tables created via SQL).
+grant usage on schema public to service_role;
+grant all on all tables    in schema public to service_role;
+grant all on all sequences in schema public to service_role;
+alter default privileges in schema public grant all on tables    to service_role;
+alter default privileges in schema public grant all on sequences to service_role;
+
 -- ---------------------------------------------------------------------
 -- Private storage bucket for the File Manager and avatars.
 -- No storage policies are created, so anon/authenticated users cannot

@@ -141,7 +141,19 @@ src/lib/
 src/components/                     UI primitives and feature components
 ```
 
-## 7. Notes & limitations
+## 7. Troubleshooting
+
+* **`permission denied for table admin_users` when running `init-admin`** — run this once in the Supabase SQL Editor (it is also part of the migration now):
+  ```sql
+  grant usage on schema public to service_role;
+  grant all on all tables in schema public to service_role;
+  grant all on all sequences in schema public to service_role;
+  alter default privileges in schema public grant all on tables to service_role;
+  alter default privileges in schema public grant all on sequences to service_role;
+  ```
+  If it still fails, make sure `SUPABASE_SERVICE_ROLE_KEY` holds the **secret** key (`sb_secret_...` or the legacy `service_role` JWT), not the publishable/anon key.
+
+## 8. Notes & limitations
 
 * Reminders are delivered as **in-app notifications** generated when you load the app (no background worker/email).
 * The date-format preference applies across the interface; timestamps always use the configured timezone.
