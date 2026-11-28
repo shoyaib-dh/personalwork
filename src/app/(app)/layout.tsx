@@ -2,6 +2,7 @@ import { requireAdmin } from "@/lib/auth/guard";
 import { syncAndLoadNotifications } from "@/lib/notifications";
 import { db, STORAGE_BUCKET } from "@/lib/supabase";
 import { AppShell } from "@/components/layout/app-shell";
+import { PrefsProvider } from "@/components/prefs-provider";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const admin = await requireAdmin();
@@ -13,6 +14,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   ]);
 
   return (
+    <PrefsProvider dateFormat={admin.preferences.date_format} theme={admin.preferences.theme}>
     <AppShell
       username={admin.username}
       displayName={admin.display_name ?? admin.username}
@@ -22,5 +24,6 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     >
       {children}
     </AppShell>
+    </PrefsProvider>
   );
 }

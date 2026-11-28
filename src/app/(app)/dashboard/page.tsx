@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   Activity, AlertTriangle, ArrowDownRight, ArrowUpRight, CalendarClock, CheckCircle2, CheckSquare, Clock3, FolderKanban,
-  ListTodo, Plus, StickyNote, Target, Wallet,
+  ListTodo, StickyNote, Target, Wallet,
 } from "lucide-react";
 import { requireAdmin } from "@/lib/auth/guard";
 import { getDashboardData } from "@/lib/queries/dashboard";
@@ -104,7 +104,7 @@ export default async function DashboardPage() {
                         <Link href={x.kind === "task" ? "/tasks" : `/projects/${x.id}`} className="block truncate text-sm font-medium hover:underline">{x.title}</Link>
                         <p className="text-xs text-muted-foreground capitalize">{x.kind}{x.priority ? ` · ${label(x.priority)}` : ""}</p>
                       </div>
-                      <Badge variant={late ? "danger" : x.due === d.today ? "warning" : "secondary"}>{late ? "Overdue · " : ""}{formatDate(x.due)}</Badge>
+                      <Badge variant={late ? "danger" : x.due === d.today ? "warning" : "secondary"}>{late ? "Overdue · " : ""}{formatDate(x.due, admin.preferences.date_format)}</Badge>
                     </li>
                   );
                 })}

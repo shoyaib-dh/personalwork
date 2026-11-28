@@ -7,7 +7,13 @@ export function toDate(value: string | Date | null | undefined): Date | null {
   return isValid(d) ? d : null;
 }
 
-export function formatDate(value: string | Date | null | undefined, pattern = "dd MMM yyyy") {
+let activePattern = "dd MMM yyyy";
+/** Called by PrefsProvider so client components follow the admin's date-format preference. */
+export function setDatePattern(pattern: string) {
+  activePattern = pattern;
+}
+
+export function formatDate(value: string | Date | null | undefined, pattern = activePattern) {
   const d = toDate(value);
   return d ? format(d, pattern) : "—";
 }

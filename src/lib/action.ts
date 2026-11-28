@@ -54,5 +54,6 @@ export async function logActivity(
 
 export const emptyToNull = (v: unknown) => (typeof v === "string" && v.trim() === "" ? null : v);
 export const optionalText = z.preprocess(emptyToNull, z.string().trim().max(5000).nullable().optional());
-export const optionalDate = z.preprocess(emptyToNull, z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Invalid date").nullable().optional());
+const realDate = (s: string) => /^\d{4}-\d{2}-\d{2}$/.test(s) && new Date(`${s}T00:00:00Z`).toISOString().slice(0, 10) === s;
+export const optionalDate = z.preprocess(emptyToNull, z.string().refine((s) => { try { return realDate(s); } catch { return false; } }, "Invalid date").nullable().optional());
 export const optionalUuid = z.preprocess(emptyToNull, z.string().uuid().nullable().optional());
